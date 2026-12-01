@@ -33,8 +33,8 @@ export function Reveal({
   return (
     <Comp
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y, scale: 0.97, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
       transition={{ duration: reduce ? 0.2 : 0.6, delay, ease: EASE_OUT }}
       {...rest}

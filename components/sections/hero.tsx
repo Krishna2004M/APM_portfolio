@@ -3,10 +3,12 @@
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useEffect, useState } from "react"
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react"
+import { ArrowDownToLine, ArrowRight, Check, Copy } from "lucide-react"
 import { LineReveal, EASE_OUT } from "@/components/site/motion-primitives"
 import { profile, playStoreUrl } from "@/lib/content"
 import { cn } from "@/lib/utils"
+import Magnet from "@/components/reactbits/Magnet"
+import { LinkedinIcon, GithubIcon } from "@/components/brand-icons"
 
 function LocalTime() {
   const [time, setTime] = useState<string | null>(null)
@@ -201,29 +203,49 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.42, ease: EASE_OUT }}
               className="mt-9 flex flex-wrap items-center gap-3"
             >
-              <Link
-                href="/#work"
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-ink-foreground transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
-              >
-                See the work
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
-              </Link>
-              <a
-                href={profile.cv}
-                download={profile.cvFile}
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 text-[15px] font-medium transition-colors hover:border-foreground/40"
-              >
-                <ArrowDownToLine className="size-4" aria-hidden />
-                Download CV
-              </a>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-12 items-center gap-1 px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                LinkedIn <ArrowUpRight className="size-4" aria-hidden />
-              </a>
+              <Magnet padding={60} magnetStrength={4} maxOffset={10}>
+                <Link
+                  href="/#work"
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-ink-foreground shadow-[0_12px_30px_-12px_rgba(30,64,175,0.7)] transition-shadow duration-300 hover:shadow-[0_18px_40px_-12px_rgba(30,64,175,0.85)]"
+                >
+                  See the work
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+                </Link>
+              </Magnet>
+              <Magnet padding={60} magnetStrength={4} maxOffset={10}>
+                <a
+                  href={profile.cv}
+                  download={profile.cvFile}
+                  className="group inline-flex h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 text-[15px] font-medium transition-colors hover:border-foreground/40"
+                >
+                  <ArrowDownToLine className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
+                  Download CV
+                </a>
+              </Magnet>
+              <Magnet padding={50} magnetStrength={3} maxOffset={12} tilt={8} scale={1.08}>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="M Krishna on LinkedIn (opens in a new tab)"
+                  title="LinkedIn"
+                  className="grid size-12 place-items-center rounded-full border border-border bg-surface text-[#0a66c2] transition-[background-color,color,border-color] duration-300 hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white dark:text-[#70b5f9]"
+                >
+                  <LinkedinIcon className="size-5" />
+                </a>
+              </Magnet>
+              <Magnet padding={50} magnetStrength={3} maxOffset={12} tilt={8} scale={1.08}>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="M Krishna on GitHub (opens in a new tab)"
+                  title="GitHub"
+                  className="grid size-12 place-items-center rounded-full border border-border bg-surface transition-[background-color,color,border-color] duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
+                >
+                  <GithubIcon className="size-5" />
+                </a>
+              </Magnet>
             </motion.div>
           </div>
 

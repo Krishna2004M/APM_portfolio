@@ -6,6 +6,15 @@ import { useEffect } from "react"
 
 let lenisInstance: Lenis | null = null
 
+/** Freeze page scrolling while a pop-up dialog is open. */
+export function setScrollLocked(locked: boolean) {
+  if (lenisInstance) {
+    if (locked) lenisInstance.stop()
+    else lenisInstance.start()
+  }
+  document.documentElement.style.overflow = locked ? "hidden" : ""
+}
+
 /** Scroll to a y position (or element) using Lenis when it is running. */
 export function smoothScrollTo(target: number | HTMLElement | string, immediate = false) {
   if (lenisInstance) {

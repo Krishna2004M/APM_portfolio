@@ -105,7 +105,7 @@ export const projects: Project[] = [
   },
 ]
 
-export type Research = { title: string; kind: string; year: string; detail: string }
+export type Research = { title: string; kind: string; year: string; detail: string; lesson?: string; tags: string[] }
 
 export const research: Research[] = [
   {
@@ -113,24 +113,31 @@ export const research: Research[] = [
     kind: "Provisional patent",
     year: "2025",
     detail: "MONAI U-Net segmentation of MRI/CT scans paired with GenAI radiologist-style draft reports, evaluated with Dice score. The clinician reviews and confirms every report.",
+    lesson: "In high-stakes domains the product must build trust and keep a human in the loop. Accuracy alone is not enough.",
+    tags: ["MONAI U-Net", "GenAI reports", "Streamlit", "Dice score"],
   },
   {
     title: "Google Adversarial Nibbler",
     kind: "AI safety",
     year: "2025",
     detail: "Selected among ~150 of 7,000+ applicants. Red-teamed text-to-image models to identify safety risks and harmful-output patterns.",
+    lesson: "AI products need evaluation and guardrails as first-class features. Judging model output is a core PM skill.",
+    tags: ["Red-teaming", "Text-to-image", "Safety evaluation"],
   },
   {
     title: "Code-mixing detection: English, Hindi, Tamil",
     kind: "Published research",
     year: "2024",
     detail: "91.5% accuracy with an LSTM. Presented at an international conference (Dec 2024) and published in GIJET (2025).",
+    lesson: "Multilingual users who mix languages are a large, underserved audience, especially for language-learning products.",
+    tags: ["LSTM", "TF-IDF", "FastText", "English · Hindi · Tamil"],
   },
   {
     title: "Vision-language narratives at Infosys",
     kind: "AI internship",
     year: "2024",
     detail: "Directed a DETR + GPT-3.5 pipeline that turns images into narratives, iterating on prompt design for output quality.",
+    tags: ["DETR", "GPT-3.5", "Hugging Face", "Prompt design"],
   },
 ]
 
@@ -141,6 +148,7 @@ export type Role = {
   place: string
   current?: boolean
   points: string[]
+  tags: string[]
 }
 
 export const experience: Role[] = [
@@ -156,6 +164,7 @@ export const experience: Role[] = [
       "Primary liaison between internal users and engineering for an AI automation tool; ran UAT and gave final sign-off before rollout.",
       "Own release readiness and go/no-go decisions after reviewing Figma designs, AI-generated content and voiceovers.",
     ],
+    tags: ["Release management", "UAT & sign-off", "AI voice quality", "Figma review", "Stakeholders"],
   },
   {
     org: "Emoline",
@@ -167,6 +176,7 @@ export const experience: Role[] = [
       "Ran a 15-day closed test with 12 testers, then launched publicly on Google Play.",
       "Instrumented activation and D1/D7/D30 retention in PostHog and shipped a post-launch update.",
     ],
+    tags: ["PRD", "React Native · Expo · Supabase", "PostHog", "Closed testing"],
   },
   {
     org: "Clearance",
@@ -177,6 +187,7 @@ export const experience: Role[] = [
       "Conceived and shipped OAuth approval guides for AI-agent developers.",
       "Designed a cite-every-fact agent pipeline with tested / sourced / inferred labels on each claim.",
     ],
+    tags: ["Agent pipeline", "Evidence labels", "OAuth"],
   },
   {
     org: "Infosys",
@@ -184,6 +195,7 @@ export const experience: Role[] = [
     period: "Mar – Jun 2024",
     place: "Bangalore",
     points: ["Designed and directed a vision-language pipeline (DETR + GPT-3.5) that generates narratives from images."],
+    tags: ["DETR", "GPT-3.5", "Prompt design"],
   },
   {
     org: "Lovely Professional University",
@@ -191,14 +203,15 @@ export const experience: Role[] = [
     period: "Graduated Jul 2026",
     place: "India",
     points: ["Diploma in Computer Science from Tamil Nadu Govt. Polytechnic College (88.7%) before the B.Tech."],
+    tags: ["Computer Science"],
   },
 ]
 
 export const principles = [
-  { n: "01", title: "Start before the drop-off", body: "I look for the moment someone hesitates and leaves. Nobody files a ticket for that, so I go and find it." },
-  { n: "02", title: "Ship the smallest real test", body: "A good MVP is not the smallest build. It is the smallest thing that can answer whether the behaviour is worth scaling." },
-  { n: "03", title: "Evidence next to every claim", body: "Metrics defined before launch, sources cited in AI output, and a clear line between what was tested and what was assumed." },
-  { n: "04", title: "Own the release, not just the spec", body: "Design review, QA, UAT and the go/no-go call. A feature is done when it is live and working for the people it was built for." },
+  { n: "01", title: "Start before the drop-off", body: "I look for the moment someone hesitates and leaves. Nobody files a ticket for that, so I go and find it.", practice: "Emoline: activation defined as first-entry completion" },
+  { n: "02", title: "Ship the smallest real test", body: "A good MVP is not the smallest build. It is the smallest thing that can answer whether the behaviour is worth scaling.", practice: "Emoline V1: one mood plus one sentence, nothing more" },
+  { n: "03", title: "Evidence next to every claim", body: "Metrics defined before launch, sources cited in AI output, and a clear line between what was tested and what was assumed.", practice: "Clearance: every claim labelled tested, sourced or inferred" },
+  { n: "04", title: "Own the release, not just the spec", body: "Design review, QA, UAT and the go/no-go call. A feature is done when it is live and working for the people it was built for.", practice: "Airlearn: I own the go/no-go publishing call" },
 ]
 
 export const tools = [
