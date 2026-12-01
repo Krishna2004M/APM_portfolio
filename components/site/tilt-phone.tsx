@@ -40,7 +40,7 @@ export function TiltPhone({
       intro={false}
       className="[--tc-rim-color:rgba(0,0,0,0.9)]"
     >
-      <div className="absolute inset-0 overflow-hidden rounded-[inherit] bg-foreground" style={{ padding: bezel }}>
+      <div className="absolute inset-0 overflow-hidden rounded-[inherit] bg-[#0b0f1a] ring-1 ring-white/10" style={{ padding: bezel }}>
         <Image
           src={src}
           alt={alt}

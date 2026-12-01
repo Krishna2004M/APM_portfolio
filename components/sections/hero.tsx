@@ -299,7 +299,7 @@ export function Hero() {
                   rel="noreferrer"
                   aria-label="M Krishna on LinkedIn (opens in a new tab)"
                   title="LinkedIn"
-                  className="grid size-12 place-items-center rounded-full border border-border bg-surface text-[#0a66c2] transition-[background-color,color,border-color] duration-300 hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white dark:text-[#70b5f9]"
+                  className="grid size-12 place-items-center rounded-full border border-border bg-surface text-[#0a66c2] transition-[background-color,color,border-color] duration-300 hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white dark:text-[#8fc0ff]"
                 >
                   <LinkedinIcon className="size-5" />
                 </a>

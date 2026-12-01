@@ -61,21 +61,22 @@
 }
 
 .dark {
-  --background: #0e0f11;
-  --foreground: #ecece8;
-  --surface: #15171a;
-  --surface-2: #1b1d21;
-  --muted: #202328;
-  --muted-foreground: #a2a39e;
-  --border: #2a2d33;
-  --accent: #70b8ff;
-  --accent-foreground: #0b1020;
-  --accent-soft: #10223d;
+  /* "Midnight Ink": deep navy instead of black. Surfaces get lighter as they rise. */
+  --background: #0a1530;
+  --foreground: #e9efff;
+  --surface: #0f1d3d;
+  --surface-2: #15264d;
+  --muted: #1a2d5a;
+  --muted-foreground: #9fb2db;
+  --border: #22376b;
+  --accent: #8fc0ff;
+  --accent-foreground: #08122b;
+  --accent-soft: #16305f;
   --ink: #2563eb;
   --ink-foreground: #ffffff;
-  --live: #4ccf86;
-  --grid-line: rgba(236, 236, 232, 0.045);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03), 0 24px 50px -28px rgba(0, 0, 0, 0.7);
+  --live: #5ee0a0;
+  --grid-line: rgba(143, 192, 255, 0.06);
+  --shadow-card: inset 0 1px 0 rgba(143, 192, 255, 0.09), 0 24px 50px -28px rgba(2, 6, 23, 0.95);
 }
 
 @layer base {
@@ -98,6 +99,18 @@
     background: var(--accent);
     color: var(--accent-foreground);
   }
+  /* Dark mode atmosphere: a blue glow from the top, two faint side glows and sparse star dust. */
+  .dark body {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -12%, rgba(37, 99, 235, 0.32), transparent 62%),
+      radial-gradient(ellipse 55% 45% at 100% 38%, rgba(56, 189, 248, 0.07), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 0% 78%, rgba(99, 102, 241, 0.09), transparent 65%),
+      radial-gradient(circle at 1px 1px, rgba(190, 215, 255, 0.07) 0.8px, transparent 1.2px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    background-attachment: fixed;
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -297,4 +310,9 @@ html.lenis body {
     linear-gradient(-45deg, transparent 6px, #fbf9f3 6px) 0 0 / 12px 12px repeat-x,
     linear-gradient(45deg, transparent 6px, #fbf9f3 6px) 0 0 / 12px 12px repeat-x;
   filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.12));
+}
+
+/* Dark mode: a faint blue sheen on the top edge of cards */
+.dark .card {
+  background-image: linear-gradient(180deg, rgba(143, 192, 255, 0.04), transparent 42%);
 }

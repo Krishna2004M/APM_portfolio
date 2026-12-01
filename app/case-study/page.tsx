@@ -196,7 +196,7 @@ export default function CaseStudyPage() {
               {screenshots.map((s) => (
                 <li key={s.src}>
                   <figure>
-                    <div className="overflow-hidden rounded-[22px] border-[5px] border-foreground bg-foreground">
+                    <div className="overflow-hidden rounded-[22px] border-[5px] border-[#0b0f1a] bg-[#0b0f1a]">
                       <Image src={s.src} alt={`Emoline ${s.title} screen`} width={644} height={1402} className="h-auto w-full rounded-[17px]" sizes="(min-width: 1024px) 260px, 45vw" />
                     </div>
                     <figcaption className="mt-3">

@@ -78,7 +78,7 @@ export function PopDialog({
       {open && (
         <div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6">
           <motion.div
-            className="absolute inset-0 bg-black/40 backdrop-blur-md dark:bg-black/60"
+            className="absolute inset-0 bg-black/40 backdrop-blur-md dark:bg-[#020617]/70"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.18 } }}

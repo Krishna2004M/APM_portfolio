@@ -47,7 +47,7 @@ function ScreenLightbox({ index, onClose, setIndex }: { index: number | null; on
               animate={{ opacity: 1, x: 0, rotate: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir * -40, rotate: dir * -3, scale: 0.97, transition: { duration: 0.16 } }}
               transition={{ type: "spring", stiffness: 340, damping: 30 }}
-              className="absolute inset-0 overflow-hidden rounded-[32px] border-[7px] border-foreground bg-foreground shadow-2xl"
+              className="absolute inset-0 overflow-hidden rounded-[32px] border-[7px] border-[#0b0f1a] bg-[#0b0f1a] shadow-2xl"
             >
               <Image src={step.image} alt={`Emoline: ${step.title}`} width={644} height={1402} className="h-full w-full rounded-[25px] object-cover object-top" sizes="214px" />
             </motion.div>

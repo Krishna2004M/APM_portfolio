@@ -79,7 +79,7 @@ export function Receipt() {
             {stage === "torn" ? "Sent" : printed ? "Printed" : inView ? "Printing" : "Ready"}
           </span>
         </div>
-        <div className="mt-3 h-2.5 rounded-full bg-[#0c0d10] shadow-[inset_0_2px_3px_rgba(0,0,0,0.8)]" aria-hidden />
+        <div className="mt-3 h-2.5 rounded-full bg-[#050b1c] shadow-[inset_0_2px_3px_rgba(0,0,0,0.8)]" aria-hidden />
       </div>
 
       {/* Paper coming out of the slot */}

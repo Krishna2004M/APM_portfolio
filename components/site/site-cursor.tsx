@@ -1,17 +1,21 @@
 "use client"
 
 import TargetCursor from "@/components/reactbits/TargetCursor"
+import { useTheme } from "@/components/theme-provider"
 
 /**
  * Corner brackets that trail the pointer, slowly spin while idle, and snap around
  * links, buttons and cards. The system cursor stays visible. Mouse/trackpad only.
  */
 export function SiteCursor() {
+  const { resolvedTheme } = useTheme()
+  const dark = resolvedTheme === "dark"
   return (
     <TargetCursor
       targetSelector="a, button, [role='button'], [role='tab'], label, .cursor-target"
-      cursorColor="#ffffff"
-      blendMode="difference"
+      cursorColor={dark ? "#8fc0ff" : "#ffffff"}
+      cursorColorOnTarget={dark ? "#e9efff" : undefined}
+      blendMode={dark ? "normal" : "difference"}
       hideDefaultCursor={false}
       size={28}
       cornerSize={8}
