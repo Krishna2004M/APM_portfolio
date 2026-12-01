@@ -252,7 +252,7 @@ export function Experience() {
           </div>
         </div>
 
-        <div id="role-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="card relative col-span-7 min-h-[440px] overflow-hidden p-8">
+        <div id="role-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="card relative col-span-7 min-h-[440px] overflow-clip p-8">
           <div className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-accent-soft blur-3xl" aria-hidden />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

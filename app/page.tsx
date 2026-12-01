@@ -5,6 +5,7 @@ import { EmolineSteps } from "@/components/sections/emoline-steps"
 import { Principles } from "@/components/sections/principles"
 import { Experience } from "@/components/sections/experience"
 import { Toolkit } from "@/components/sections/toolkit"
+import { Skills } from "@/components/sections/skills"
 import { Contact } from "@/components/sections/contact"
 
 export default function HomePage() {
@@ -16,8 +17,9 @@ export default function HomePage() {
       <EmolineSteps />
       <Principles />
       <Experience />
+      <Skills />
       <Toolkit />
-      <Contact />
+      <Contact index="06" />
     </main>
   )
 }

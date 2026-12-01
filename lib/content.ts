@@ -246,6 +246,28 @@ export const skills = [
   { group: "Collaboration", items: ["Stakeholder management", "Cross-functional delivery", "Documentation", "Go/no-go calls"] },
 ]
 
+/** Where each skill was actually used. Only skills with real evidence in the CV are listed. */
+export const skillProof: Record<string, string> = {
+  PRDs: "Emoline PRD · TalentXO leads PRD",
+  "MVP scoping": "Emoline V1: one mood + one sentence",
+  Prioritisation: "Cut AI chat and PDF export from Emoline V1",
+  "User journeys": "Emoline onboarding → entry → calendar flow",
+  "UX review": "Airlearn: Figma designs, AI content, voiceovers",
+  "Release management": "Airlearn: requirements to in-app publishing",
+  "UAT & QA": "Airlearn: UAT and final sign-off on an AI tool",
+  "GenAI & LLMs": "Clearance agent pipeline · Infosys GPT-3.5 work",
+  "Prompt evaluation": "Infosys: iterated prompt design for output quality",
+  "Red-teaming": "Google Adversarial Nibbler",
+  "Model-output evaluation": "Airlearn: AI voice-model quality testing",
+  "Workflow automation": "Airlearn: AI automation tool requirements",
+  Retention: "Emoline: D1/D7/D30 in PostHog",
+  "Product metrics": "Emoline: activation = first-entry completion",
+  "Stakeholder management": "Airlearn: educators, design, content, engineering",
+  "Cross-functional delivery": "Airlearn: four teams to one release",
+  Documentation: "PRDs and improvement requests for engineering",
+  "Go/no-go calls": "Airlearn: release readiness decisions",
+}
+
 export const emolineSteps = [
   { label: "Problem", title: "Journaling asks too much, too early", body: "Wanting to remember your life and keeping a diary are different things. A blank page creates friction before a habit can form.", image: "/emoline/emoline-01-start.png" },
   { label: "Hypothesis", title: "One mood and one sentence", body: "If reflection takes under a minute, people may record their days more consistently than with long-form entries.", image: "/emoline/emoline-03-daily-entry.png" },
