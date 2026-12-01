@@ -32,7 +32,7 @@ export function SectionHeading({
         </h2>
         {intro && <p className="mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-muted-foreground">{intro}</p>}
       </Reveal>
-      {aside && <Reveal delay={0.1}>{aside}</Reveal>}
+      {aside && <Reveal delay={0.1} className="shrink-0 whitespace-nowrap">{aside}</Reveal>}
     </div>
   )
 }

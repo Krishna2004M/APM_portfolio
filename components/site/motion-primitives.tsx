@@ -98,7 +98,7 @@ export function NumberTicker({
   const reduce = useReducedMotion()
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" })
   const mv = useMotionValue(0)
-  const spring = useSpring(mv, { damping: 60, stiffness: 110 })
+  const spring = useSpring(mv, { stiffness: 90, damping: 20, restDelta: 0.01 })
   const format = (n: number) =>
     prefix +
     new Intl.NumberFormat("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n) +
