@@ -1,400 +1,313 @@
+import Image from "next/image"
 import Link from "next/link"
-import {
-  ArrowRight,
-  BarChart3,
-  Check,
-  ExternalLink,
-  FileText,
-  Lightbulb,
-  Rocket,
-  Route,
-  X,
-} from "lucide-react"
-import { CaseSection } from "@/components/case-section"
-import { ReadingProgress } from "@/components/reading-progress"
-import { BackToTop } from "@/components/back-to-top"
+import type { ReactNode } from "react"
+import { ArrowRight, ArrowUpRight, Check, FileText, X } from "lucide-react"
+import { playStoreUrl } from "@/lib/content"
+import { Reveal } from "@/components/site/motion-primitives"
+import { ReadingProgress } from "@/components/site/reading-progress"
+import { SectionRail } from "@/components/site/section-rail"
 
 export const metadata = {
-  title: "Emoline Journaling App Case Study, M Krishna",
+  title: "Emoline case study",
   description:
-    "A product case study on taking Emoline from PRD and user flow to closed testing, production launch on Google Play, metrics, and next experiments.",
+    "How M Krishna took Emoline, a one-mood-one-sentence journaling app, from PRD and scope decisions to a closed test and a public Google Play launch, and what is measured now.",
+  alternates: { canonical: "/case-study" },
+  openGraph: { title: "Emoline case study — M Krishna", url: "/case-study" },
 }
 
-const playStoreUrl = "https://play.google.com/store/apps/details?id=com.emoline.app&hl=en"
+const sections = [
+  { id: "problem", label: "Problem" },
+  { id: "audience", label: "Audience & JTBD" },
+  { id: "hypothesis", label: "Research & hypothesis" },
+  { id: "experience", label: "Product experience" },
+  { id: "screens", label: "Screens" },
+  { id: "scope", label: "Scope decisions" },
+  { id: "launch", label: "Build, test, launch" },
+  { id: "metrics", label: "Metrics" },
+  { id: "next", label: "Next experiments" },
+  { id: "takeaway", label: "Takeaway" },
+]
 
 const screenshots = [
-  {
-    src: "/emoline/emoline-01-start.png",
-    title: "Landing",
-    note: "The product promise is reduced to one mood, one honest sentence, every day.",
-  },
-  {
-    src: "/emoline/emoline-02-create-account.png",
-    title: "Account creation",
-    note: "Users create a private account so memories can stay available across devices.",
-  },
-  {
-    src: "/emoline/emoline-03-daily-entry.png",
-    title: "Daily entry",
-    note: "The core action asks for a mood and a short memory instead of a long journal entry.",
-  },
-  {
-    src: "/emoline/emoline-04-calendar.png",
-    title: "Calendar history",
-    note: "Saved days become a lightweight personal archive users can revisit later.",
-  },
-  {
-    src: "/emoline/emoline-05-memory.png",
-    title: "Memory detail",
-    note: "Past entries preserve what felt true that day and keep old memories read-only.",
-  },
-  {
-    src: "/emoline/emoline-06-insights.png",
-    title: "Mood insights",
-    note: "Early patterns help users reflect on mood rhythm without turning the product into diagnosis.",
-  },
+  { src: "/emoline/emoline-01-start.png", title: "Landing", note: "The promise in one line: one mood, one honest sentence, every day." },
+  { src: "/emoline/emoline-02-create-account.png", title: "Account", note: "A private account keeps memories available across devices." },
+  { src: "/emoline/emoline-03-daily-entry.png", title: "Daily entry", note: "The core action: a mood and a short memory, not a long entry." },
+  { src: "/emoline/emoline-04-calendar.png", title: "Calendar", note: "Saved days become a lightweight archive to revisit." },
+  { src: "/emoline/emoline-05-memory.png", title: "Memory", note: "Past entries stay read-only, preserving what felt true that day." },
+  { src: "/emoline/emoline-06-insights.png", title: "Insights", note: "Mood rhythm for reflection, deliberately not diagnosis." },
 ]
 
-const userFlow = [
-  "Open Emoline",
-  "Create account or sign in",
-  "Choose today's mood",
-  "Write one memory",
-  "Save the day",
-  "Revisit calendar or insights",
-]
+const flow = ["Open Emoline", "Sign in", "Choose today's mood", "Write one memory", "Save the day", "Revisit calendar or insights"]
 
 const metrics = [
-  {
-    k: "Activation",
-    v: "First memory completion",
-    d: "The clearest sign that users understand the core product and reach the first value moment.",
-  },
-  {
-    k: "Engagement",
-    v: "Weekly active memory creators",
-    d: "More useful than installs because Emoline creates value only when people record their days.",
-  },
-  {
-    k: "Retention",
-    v: "D1, D7, and D30 return rate",
-    d: "Shows whether the lightweight loop becomes a repeated reflection habit.",
-  },
-  {
-    k: "History value",
-    v: "Calendar and memory revisit rate",
-    d: "Measures whether accumulated memories become valuable after the first entry.",
-  },
+  { k: "Activation", v: "First memory completion", d: "The clearest sign a new user reached the first value moment." },
+  { k: "Engagement", v: "Weekly active memory creators", d: "More useful than installs: value exists only when people record their days." },
+  { k: "Retention", v: "D1, D7 and D30 return", d: "Shows whether the light loop becomes a repeated habit." },
+  { k: "History value", v: "Calendar and memory revisits", d: "Whether accumulated memories become valuable after the first entry." },
 ]
 
-const nextExperiments = [
-  "Test a lightweight evening reminder and measure whether it improves return behavior without feeling noisy.",
-  "Introduce a consistency indicator only if it increases meaningful entries, not just screen visits.",
-  "Experiment with resurfacing older memories after users build enough history.",
-  "Prioritize PDF export only when users have enough saved memories and show demand for a permanent archive.",
+const next = [
+  "Test a light evening reminder and measure whether it improves return without feeling noisy.",
+  "Add a consistency indicator only if it increases meaningful entries, not just screen visits.",
+  "Resurface older memories once users have enough history.",
+  "Ship PDF export only when users have enough memories and show demand for a permanent archive.",
 ]
+
+function Block({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-28 border-t border-border py-14 first:border-t-0 first:pt-0" aria-labelledby={`${id}-h`}>
+      <Reveal>
+        <p className="font-mono text-[12px] text-accent">{String(n).padStart(2, "0")}</p>
+        <h2 id={`${id}-h`} className="mt-3 text-[clamp(26px,3vw,36px)] font-medium tracking-[-0.03em]">
+          {title}
+        </h2>
+        <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-foreground/85">{children}</div>
+      </Reveal>
+    </section>
+  )
+}
+
+function Callout({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-accent/25 bg-accent-soft/60 p-5">
+      <p className="eyebrow !text-accent">{label}</p>
+      <p className="mt-2 text-foreground">{children}</p>
+    </div>
+  )
+}
 
 export default function CaseStudyPage() {
   return (
     <main>
       <ReadingProgress />
-      <BackToTop />
 
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute left-1/2 top-1/3 size-[50vw] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
-        </div>
-        <div className="mx-auto grid w-full max-w-[1400px] gap-12 px-6 pb-20 pt-32 sm:pt-36 md:px-10 md:pt-48 lg:grid-cols-[1fr_360px] lg:items-end">
-          <div>
-            <p className="inline-flex max-w-full flex-wrap items-center text-[11px] font-medium uppercase leading-relaxed tracking-[0.24em] text-primary">
-              Main Product Case Study
+      <header className="relative isolate overflow-hidden border-b border-border pt-32 md:pt-44">
+        <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-5 pb-16 sm:px-8 lg:grid-cols-12 lg:items-end">
+          <Reveal className="lg:col-span-7">
+            <p className="eyebrow flex items-center gap-2">
+              <span className="live-dot" aria-hidden /> Case study · Live on Google Play
             </p>
-            <h1 className="mt-8 max-w-full text-balance font-serif text-[clamp(42px,9vw,128px)] font-medium leading-[0.95] tracking-[-0.025em] text-foreground">
-              Emoline
-              <br />
-              <span className="italic">Journaling App</span>
+            <h1 className="display mt-5 text-[clamp(52px,8vw,112px)]">
+              Emoline<span className="serif-em text-accent">.</span>
             </h1>
-            <p className="mt-8 max-w-3xl text-pretty font-serif text-xl leading-[1.45] tracking-tight text-muted-foreground sm:text-2xl md:text-3xl">
-              From problem definition and PRD to closed-user testing, production launch on Google
-              Play, and a learning roadmap for retention.
+            <p className="mt-5 max-w-xl text-pretty text-xl leading-relaxed text-muted-foreground">
+              A journaling app reduced to one mood and one honest sentence a day, taken from PRD to a public Google Play
+              launch.
             </p>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href={playStoreUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hover-pop inline-flex items-center gap-3 border border-primary bg-primary px-5 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90"
-              >
-                Try Emoline
-                <ExternalLink className="size-4" />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={playStoreUrl} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-ink-foreground">
+                Try Emoline <ArrowUpRight className="size-4" aria-hidden />
               </a>
-              <a
-                href="/emoline/PRD-Emoline.pdf"
-                className="hover-pop inline-flex items-center gap-3 border border-border bg-card px-5 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-foreground hover:border-primary"
-              >
-                Original PRD
-                <FileText className="size-4" />
+              <a href="/emoline/PRD-Emoline.pdf" target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 text-[15px] font-medium hover:border-foreground/40">
+                <FileText className="size-4" aria-hidden /> Read the original PRD
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="case-panel mx-auto w-full max-w-[360px] border border-border bg-card p-5 shadow-2xl">
-            <div className="overflow-hidden border border-border bg-secondary/40 p-4">
-              <img
-                src="/emoline/app-logo.png"
-                alt="Emoline app logo"
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="mx-auto grid max-w-[1400px] gap-px border-y border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { k: "Role", v: "Product owner and builder" },
-            { k: "Platform", v: "Android" },
-            { k: "Timeline", v: "About 3 months" },
-            { k: "Status", v: "Live on Google Play" },
-          ].map((item) => (
-            <div key={item.k} className="case-panel flex min-w-0 flex-col justify-between bg-background p-6">
-              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
-                {item.k}
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <div className="card p-6">
+              <p className="eyebrow">TL;DR</p>
+              <p className="mt-3 text-[16px] leading-relaxed">
+                Journaling fails before the habit forms. I tested whether one mood plus one sentence is light enough to do
+                daily, scoped everything else out of V1, ran a 15-day closed test with 12 testers, launched, and now measure
+                activation and D1/D7/D30 retention in PostHog.
               </p>
-              <p className="mt-6 break-words text-sm leading-snug text-foreground">{item.v}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <CaseSection number="1" title="Problem" variant="problem">
-          <p>
-            Wanting to remember your life and consistently maintaining a diary are two different
-            things. Traditional journaling often starts with an empty page and asks users to produce
-            a meaningful entry, which creates friction before the habit can form.
-          </p>
-          <div className="case-panel rounded-xl border border-primary/25 bg-accent p-5">
-            <p className="font-medium text-accent-foreground">Problem statement from the PRD</p>
-            <p className="mt-2 text-accent-foreground/90">
-              People want to preserve and reflect on their daily experiences, but traditional
-              journaling requires too much time and effort to maintain consistently.
-            </p>
-          </div>
-          <p>
-            I reframed the product around one question: can the act of remembering one day be made
-            light enough to complete in under a minute?
-          </p>
-        </CaseSection>
-
-        <CaseSection number="2" title="Audience and JTBD" variant="insight">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="case-panel rounded-xl border border-border bg-card p-5">
-              <p className="font-medium text-foreground">Initial audience</p>
-              <p className="mt-2 text-sm">
-                College students and young working professionals who want to reflect on life but
-                struggle to maintain traditional journaling consistently.
-              </p>
-            </div>
-            <div className="case-panel rounded-xl border border-border bg-card p-5">
-              <p className="font-medium text-foreground">Job to be done</p>
-              <p className="mt-2 text-sm">
-                When my day ends, I want a quick way to capture how I felt and something I want to
-                remember, so I can look back later without maintaining a full diary.
-              </p>
-            </div>
-          </div>
-        </CaseSection>
-
-        <CaseSection number="3" title="Research and hypothesis" variant="insight">
-          <p>
-            I looked at the broader mood-tracking and journaling space before treating the idea as
-            unique. Mature products such as Daylio validate demand for low-effort mood logging, but
-            they also show how quickly the category can expand into habits, goals, media, analytics,
-            reminders, exports, and customization.
-          </p>
-          <div className="case-panel flex items-start gap-3 rounded-xl border border-border bg-secondary/60 p-5">
-            <Lightbulb className="mt-0.5 size-5 shrink-0 text-primary" />
-            <div>
-              <p className="font-medium text-foreground">Working hypothesis</p>
-              <p className="mt-1">
-                If daily reflection is reduced to choosing a mood and capturing one meaningful
-                memory, people may record their days more consistently than they would with
-                long-form journal entries.
-              </p>
-            </div>
-          </div>
-        </CaseSection>
-
-        <CaseSection number="4" title="Product experience" variant="solution">
-          <p>
-            The core product idea is deliberately simple: choose a mood, capture one memory, save,
-            and revisit later. Emoline starts with a choice instead of a blank page.
-          </p>
-          <div className="grid gap-px border border-border bg-border md:grid-cols-6">
-            {userFlow.map((step, index) => (
-              <div key={step} className="case-panel bg-card p-5">
-                <p className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</p>
-                <p className="mt-5 text-sm font-medium leading-snug text-foreground">{step}</p>
-              </div>
-            ))}
-          </div>
-        </CaseSection>
-
-        <CaseSection number="5" title="App screenshots" variant="solution">
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {screenshots.map((screen) => (
-              <figure key={screen.src} className="case-panel overflow-hidden rounded-xl border border-border bg-card">
-                <div className="bg-secondary/40 p-3">
-                  <img src={screen.src} alt={`Emoline ${screen.title} screen`} className="h-auto w-full" />
-                </div>
-                <figcaption className="border-t border-border p-4">
-                  <p className="font-medium text-foreground">{screen.title}</p>
-                  <p className="mt-1.5 text-sm text-muted-foreground">{screen.note}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </CaseSection>
-
-        <CaseSection number="6" title="Prioritization decision" variant="solution">
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="case-panel rounded-xl border border-border bg-card p-5">
-              <p className="mb-3 flex items-center gap-2 font-medium text-foreground">
-                <Check className="size-4 text-primary" /> Kept in the first release
-              </p>
-              <ul className="space-y-2 text-sm">
+              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border text-[14px]">
                 {[
-                  "Mood selection",
-                  "One short memory",
-                  "Saved daily history",
-                  "Calendar revisit flow",
-                  "Mood insights",
-                  "Account-based persistence",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
-                    <span>{item}</span>
-                  </li>
+                  ["Role", "Product owner & builder"],
+                  ["Platform", "Android"],
+                  ["Timeline", "About 3 months"],
+                  ["Stack", "React Native, Expo, Supabase"],
+                ].map(([k, v]) => (
+                  <div key={k} className="bg-surface p-3.5">
+                    <dt className="eyebrow !text-[11px]">{k}</dt>
+                    <dd className="mt-1 font-medium">{v}</dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </div>
-            <div className="case-panel rounded-xl border border-border bg-secondary/50 p-5">
-              <p className="mb-3 flex items-center gap-2 font-medium text-foreground">
-                <X className="size-4 text-muted-foreground" /> Deliberately scoped out
-              </p>
-              <ul className="space-y-2 text-sm">
-                {[
-                  "AI chat and automated long-form writing",
-                  "PDF export in the first release",
-                  "Heavy gamification",
-                  "Social sharing",
-                  "Therapy-style recommendations",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <X className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="case-panel rounded-xl border border-primary/25 bg-accent p-5 text-accent-foreground/90">
+          </Reveal>
+        </div>
+      </header>
+
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
+        <aside className="hidden lg:col-span-3 lg:block">
+          <SectionRail items={sections} />
+        </aside>
+
+        <article className="min-w-0 lg:col-span-9">
+          <Block id="problem" n={1} title="Problem">
             <p>
-              The clearest trade-off was PDF export. It was useful eventually, but not useful enough
-              for a first release where new users had little history to export. I prioritized
-              creating history before exporting history.
+              Wanting to remember your life and keeping a diary are different things. Journaling usually starts with an
+              empty page and asks for a meaningful entry, which creates friction before a habit can form.
             </p>
-          </div>
-        </CaseSection>
+            <Callout label="Problem statement from the PRD">
+              People want to preserve and reflect on their daily experiences, but traditional journaling requires too much
+              time and effort to maintain consistently.
+            </Callout>
+            <p>I reframed it as one question: can remembering a day be light enough to finish in under a minute?</p>
+          </Block>
 
-        <CaseSection number="7" title="Build, testing, launch" variant="metrics">
-          <div className="grid gap-px border border-border bg-border md:grid-cols-5">
-            {[
-              { icon: FileText, label: "PRD", text: "Defined the problem, user need, scope, and core requirements." },
-              { icon: Route, label: "Flow", text: "Mapped onboarding, daily entry, saved state, calendar, insights, and settings." },
-              { icon: Check, label: "Build", text: "Connected the app to a live backend so accounts and memories persist." },
-              { icon: BarChart3, label: "Testing", text: "Ran a 15-day Google Play closed test with 12 testers." },
-              { icon: Rocket, label: "Launch", text: "Released the first production version on Google Play." },
-            ].map(({ icon: Icon, label, text }) => (
-              <div key={label} className="case-panel bg-card p-5">
-                <Icon className="size-5 text-primary" />
-                <p className="mt-5 text-sm font-medium text-foreground">{label}</p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{text}</p>
-              </div>
-            ))}
-          </div>
-        </CaseSection>
-
-        <CaseSection number="8" title="Metrics and early signals" variant="metrics">
-          <p>
-            After launch, the product question shifts from "Can I build this?" to "Who returns, why
-            do they return, and what prevents others from returning?"
-          </p>
-          <div className="grid gap-4 md:grid-cols-2">
-            {metrics.map((metric) => (
-              <div key={metric.k} className="case-panel glass-surface rounded-xl border border-border p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                  {metric.k}
+          <Block id="audience" n={2} title="Audience and job to be done">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="card p-5 text-[15.5px]">
+                <p className="font-medium">Initial audience</p>
+                <p className="mt-2 text-muted-foreground">
+                  College students and young professionals who want to reflect but struggle to keep a traditional journal.
                 </p>
-                <p className="mt-3 font-medium text-foreground">{metric.v}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{metric.d}</p>
               </div>
-            ))}
-          </div>
-          <p className="case-panel rounded-xl border border-border bg-secondary/60 p-5 text-foreground">
-            North-star behavior: users build a meaningful personal history by recording memories
-            consistently. Downloads and accounts matter less than repeated saved entries.
-          </p>
-        </CaseSection>
+              <div className="card p-5 text-[15.5px]">
+                <p className="font-medium">Job to be done</p>
+                <p className="mt-2 text-muted-foreground">
+                  When my day ends, I want a quick way to capture how I felt and one thing to remember, so I can look back
+                  later without keeping a full diary.
+                </p>
+              </div>
+            </div>
+          </Block>
 
-        <CaseSection number="9" title="Next experiments">
-          <ol className="space-y-3">
-            {nextExperiments.map((item, index) => (
-              <li key={item} className="flex items-start gap-3">
-                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary font-mono text-xs text-foreground">
-                  {index + 1}
-                </span>
-                <span className="text-foreground">{item}</span>
-              </li>
-            ))}
-          </ol>
-        </CaseSection>
+          <Block id="hypothesis" n={3} title="Research and hypothesis">
+            <p>
+              Mature products like Daylio validate demand for low-effort mood logging, and also show how fast the category
+              expands into habits, goals, media, analytics, reminders, exports and customisation.
+            </p>
+            <Callout label="Working hypothesis">
+              If daily reflection is reduced to choosing a mood and capturing one meaningful memory, people may record their
+              days more consistently than with long-form entries.
+            </Callout>
+          </Block>
 
-        <CaseSection number="10" title="Product takeaway">
-          <p className="case-panel rounded-xl border border-border bg-secondary/60 p-6 text-foreground">
-            Emoline turned a product idea into something measurable: PRD, scope decisions, user
-            flow, working app, live backend, closed-user testing, production release, and real-user
-            learning. The next stage is less about adding more features and more about discovering
-            what creates lasting value.
-          </p>
-        </CaseSection>
+          <Block id="experience" n={4} title="Product experience">
+            <p>Emoline starts with a choice instead of a blank page: choose a mood, capture one memory, save, revisit later.</p>
+            <ol className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+              {flow.map((s, i) => (
+                <li key={s} className="bg-surface p-4">
+                  <p className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="mt-4 text-[14px] font-medium leading-snug">{s}</p>
+                </li>
+              ))}
+            </ol>
+          </Block>
+
+          <Block id="screens" n={5} title="Screens">
+            <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
+              {screenshots.map((s) => (
+                <li key={s.src}>
+                  <figure>
+                    <div className="overflow-hidden rounded-[22px] border-[5px] border-foreground bg-foreground">
+                      <Image src={s.src} alt={`Emoline ${s.title} screen`} width={644} height={1402} className="h-auto w-full rounded-[17px]" sizes="(min-width: 1024px) 260px, 45vw" />
+                    </div>
+                    <figcaption className="mt-3">
+                      <p className="text-[15px] font-medium">{s.title}</p>
+                      <p className="mt-1 text-[13.5px] leading-snug text-muted-foreground">{s.note}</p>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </Block>
+
+          <Block id="scope" n={6} title="Scope decisions">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="card p-5">
+                <p className="flex items-center gap-2 font-medium">
+                  <Check className="size-4 text-live" aria-hidden /> Kept in V1
+                </p>
+                <ul className="mt-3 space-y-2 text-[15px]">
+                  {["Mood selection", "One short memory", "Saved daily history", "Calendar revisit", "Mood insights", "Account-based persistence"].map((x) => (
+                    <li key={x} className="flex gap-2">
+                      <Check className="mt-1 size-3.5 shrink-0 text-live" aria-hidden />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-[var(--radius-xl)] border border-border bg-surface-2 p-5">
+                <p className="flex items-center gap-2 font-medium">
+                  <X className="size-4 text-muted-foreground" aria-hidden /> Deliberately cut
+                </p>
+                <ul className="mt-3 space-y-2 text-[15px] text-muted-foreground">
+                  {["AI chat and auto-written entries", "PDF export", "Heavy gamification", "Social sharing", "Therapy-style recommendations"].map((x) => (
+                    <li key={x} className="flex gap-2">
+                      <X className="mt-1 size-3.5 shrink-0" aria-hidden />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <Callout label="The hardest trade-off">
+              PDF export was useful eventually, but not for new users with little history to export. I prioritised creating
+              history before exporting it.
+            </Callout>
+          </Block>
+
+          <Block id="launch" n={7} title="Build, test, launch">
+            <ol className="relative space-y-6 border-l border-border pl-6">
+              {[
+                ["PRD", "Defined the problem, user need, scope and core requirements."],
+                ["Flow", "Mapped onboarding, daily entry, saved state, calendar, insights and settings."],
+                ["Build", "Chose React Native, Expo and Supabase, and directed the build to a live backend."],
+                ["Closed test", "Ran a 15-day Google Play closed test with 12 testers."],
+                ["Launch", "Released the first production version publicly on Google Play."],
+                ["Iterate", "Used PostHog signals and user feedback to ship a post-launch update."],
+              ].map(([k, v]) => (
+                <li key={k} className="relative">
+                  <span className="absolute -left-[29px] top-1.5 size-2.5 rounded-full border-2 border-background bg-accent" aria-hidden />
+                  <p className="font-medium">{k}</p>
+                  <p className="mt-1 text-[15.5px] text-muted-foreground">{v}</p>
+                </li>
+              ))}
+            </ol>
+          </Block>
+
+          <Block id="metrics" n={8} title="Metrics I track">
+            <p>After launch the question changes from “can I build this?” to “who returns, why, and what stops everyone else?”</p>
+            <div className="grid gap-4 md:grid-cols-2">
+              {metrics.map((m) => (
+                <div key={m.k} className="card p-5">
+                  <p className="eyebrow">{m.k}</p>
+                  <p className="mt-2 text-lg font-medium tracking-[-0.01em]">{m.v}</p>
+                  <p className="mt-1.5 text-[14.5px] text-muted-foreground">{m.d}</p>
+                </div>
+              ))}
+            </div>
+            <Callout label="North-star behaviour">
+              Users build a meaningful personal history by recording memories consistently. Repeated saved entries matter
+              more than downloads.
+            </Callout>
+          </Block>
+
+          <Block id="next" n={9} title="Next experiments">
+            <ol className="space-y-3">
+              {next.map((x, i) => (
+                <li key={x} className="flex gap-4">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-surface-2 font-mono text-[12px]">{i + 1}</span>
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ol>
+          </Block>
+
+          <Block id="takeaway" n={10} title="Takeaway">
+            <p className="text-xl leading-relaxed tracking-[-0.01em] text-foreground">
+              A strong MVP is not the smallest build. It is the smallest test that can teach you whether the behaviour is
+              worth scaling. The next stage for Emoline is less about adding features and more about finding what creates
+              lasting value.
+            </p>
+          </Block>
+        </article>
       </div>
 
       <section className="border-t border-border">
-        <div className="mx-auto flex max-w-[1400px] flex-col items-start gap-8 px-6 py-20 sm:flex-row sm:items-center sm:justify-between md:px-10">
-          <p className="max-w-md font-serif text-2xl leading-[1.3] tracking-tight text-foreground md:text-3xl">
-            Want to inspect the shipped product and the original{" "}
-            <span className="italic text-primary">requirements?</span>
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-16 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="max-w-md text-2xl font-medium tracking-[-0.02em]">
+            More problems, decisions and outcomes in the <span className="serif-em">other case studies.</span>
           </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={playStoreUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="hover-pop group inline-flex items-center gap-3 border border-primary bg-primary px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-primary-foreground hover:bg-primary/90"
-            >
-              Open Play Store
-              <ExternalLink className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
-            <Link
-              href="/work"
-              className="hover-pop group inline-flex items-center gap-3 border border-border bg-card px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-foreground hover:border-primary"
-            >
-              View supporting work
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
+          <Link href="/work" className="group inline-flex h-12 items-center gap-2 self-start rounded-full bg-ink px-6 text-[15px] font-medium text-ink-foreground sm:self-auto">
+            See all work <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </Link>
         </div>
       </section>
     </main>

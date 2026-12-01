@@ -1,13 +1,12 @@
 import { Analytics } from '@vercel/analytics/next'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Geist, Geist_Mono, Newsreader } from 'next/font/google'
 import './globals.css'
-import { SiteNav } from '@/components/site-nav'
-import { SiteFooter } from '@/components/site-footer'
+import { DockNav } from '@/components/site/dock-nav'
+import { SiteFooter } from '@/components/site/site-footer'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SmoothScroll } from '@/components/smooth-scroll'
-import { Cursor } from '@/components/cursor'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({
@@ -17,37 +16,36 @@ const geistMono = Geist_Mono({
 const newsreader = Newsreader({
   variable: '--font-newsreader',
   subsets: ['latin'],
-  style: ['normal', 'italic'],
+  style: ['italic'],
 })
 
+const siteUrl = 'https://krishna-apm-portfolio-olive.vercel.app'
+const title = 'M Krishna — Associate Product Manager'
+const description =
+  'Product portfolio of M Krishna: product operations at Airlearn (Unacademy Group), Emoline live on Google Play, Clearance for AI-agent builders, AI safety and research.'
+
 export const metadata: Metadata = {
-  title: 'M Krishna, APM, Product Operations, Shipped Products',
-  description:
-    'Product portfolio of M Krishna, an Associate Product Manager candidate with product-operations experience at Airlearn and shipped product work on Emoline.',
-  openGraph: {
-    title: 'M Krishna, APM, Product Operations, Shipped Products',
-    description:
-      'Product portfolio of M Krishna, an Associate Product Manager candidate with product-operations experience at Airlearn and shipped product work on Emoline.',
-    url: 'https://krishna-apm-portfolio-olive.vercel.app',
-    siteName: 'M Krishna Portfolio',
-    images: [
-      {
-        url: 'https://krishna-apm-portfolio-olive.vercel.app/icon.svg',
-        width: 1200,
-        height: 630,
-        alt: 'M Krishna APM Portfolio',
-      },
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: '%s — M Krishna' },
+  description,
+  openGraph: { title, description, url: siteUrl, siteName: 'M Krishna', locale: 'en_US', type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
+  alternates: { canonical: '/' },
+  icons: {
+    icon: [
+      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
-    locale: 'en_US',
-    type: 'website',
+    apple: '/apple-icon.png',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'M Krishna, APM, Product Operations, Shipped Products',
-    description:
-      'Product portfolio of M Krishna, an Associate Product Manager candidate with product-operations experience at Airlearn and shipped product work on Emoline.',
-    images: ['https://krishna-apm-portfolio-olive.vercel.app/icon.svg'],
-  },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f5f1' },
+    { media: '(prefers-color-scheme: dark)', color: '#0e0f11' },
+  ],
 }
 
 export default function RootLayout({
@@ -59,9 +57,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} bg-background`}
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}
     >
-      <body className="font-sans antialiased text-foreground">
+      <body>
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -79,7 +77,7 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink-foreground"
         >
           Skip to content
         </a>
@@ -91,7 +89,12 @@ export default function RootLayout({
               '@type': 'Person',
               name: 'M Krishna',
               jobTitle: 'Associate Product Manager',
-              url: 'https://krishna-apm-portfolio-olive.vercel.app',
+              url: siteUrl,
+              image: `${siteUrl}/opengraph-image`,
+              email: 'mailto:krishbabu2004@gmail.com',
+              address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' },
+              worksFor: { '@type': 'Organization', name: 'Airlearn (Unacademy Group)' },
+              alumniOf: { '@type': 'CollegeOrUniversity', name: 'Lovely Professional University' },
               sameAs: [
                 'https://linkedin.com/in/m-krishna-krishna',
                 'https://github.com/Krishna2004M',
@@ -101,9 +104,8 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <SmoothScroll />
-          <Cursor />
-          <SiteNav />
-          <div id="main-content">{children}</div>
+          <DockNav />
+          <div id="main-content" tabIndex={-1} className="outline-none">{children}</div>
           <SiteFooter />
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </ThemeProvider>
