@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useState, type KeyboardEvent } from "react"
-import { BarChart3, Bot, Compass, Users, Wrench, type LucideIcon } from "lucide-react"
-import { skillProof, skills, tools } from "@/lib/content"
+import { BarChart3, Bot, Compass, Users, type LucideIcon } from "lucide-react"
+import { skillProof, skills } from "@/lib/content"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { Reveal } from "@/components/site/motion-primitives"
 import { cn } from "@/lib/utils"
@@ -184,25 +184,6 @@ export function Skills() {
         </div>
       </Reveal>
 
-      {/* Tools */}
-      <Reveal className="mt-8 flex flex-wrap items-center gap-2">
-        <span className="mr-2 flex items-center gap-2 font-mono text-[12px] text-muted-foreground">
-          <Wrench className="size-3.5" aria-hidden /> Tools
-        </span>
-        {tools.map((t, i) => (
-          <motion.span
-            key={t}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.025, type: "spring", stiffness: 500, damping: 26 }}
-            whileHover={reduce ? undefined : { y: -2 }}
-            className="rounded-[10px] border border-border bg-surface px-3 py-1.5 text-[13px] text-foreground/80"
-          >
-            {t}
-          </motion.span>
-        ))}
-      </Reveal>
     </section>
   )
 }

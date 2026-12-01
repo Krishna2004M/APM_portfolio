@@ -52,11 +52,13 @@ export function Principles() {
   const dark = resolvedTheme === "dark"
   return (
     <section className="mx-auto max-w-[1200px] px-5 pt-28 sm:px-8 md:pt-40" aria-labelledby="principles-heading">
-      <p className="eyebrow flex items-center gap-3">
-        <span className="text-foreground">03</span>
+      <h2 className="eyebrow flex items-center gap-3">
+        <span className="text-foreground" aria-hidden>
+          03
+        </span>
         <span className="h-px w-8 bg-border" aria-hidden />
         <span id="principles-heading">How I work: build less, notice more</span>
-      </p>
+      </h2>
       <div className="mt-6">
         <ScrollStatement />
       </div>

@@ -19,11 +19,10 @@ import { profile } from "@/lib/content"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const links = [
-  { href: "/#work", label: "Work", match: "/work" },
+  { href: "/#work", label: "Work" },
   { href: "/case-study", label: "Emoline", match: "/case-study" },
   { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },
-  { href: "/about", label: "About", match: "/about" },
   { href: "/#contact", label: "Contact" },
 ]
 

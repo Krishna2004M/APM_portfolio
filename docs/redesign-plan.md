@@ -44,9 +44,9 @@ Home (`/`):
 8. **Toolkit**: one slow marquee, edge-faded, pauses on hover/off-screen.
 9. **Contact**: paper-plane note (writes a mailto), large email, links.
 
-`/work`: index list of all projects with detail sections, same system.
-`/case-study`: TL;DR + metric box, sticky section rail, same system.
-`/about`: short bio, skills grid, education, achievements, contact.
+`/case-study`: the Emoline deep dive (TL;DR, sticky contents, ten sections).
+
+Update, 2 Dec 2026: the separate `/work` and `/about` pages were removed because every section on them repeated the home page. Both URLs now redirect to the matching home section (`/#work`, `/#experience`). Each fact appears once per page: the hero previews (status panel = live work, "Before this" = earlier roles), the sections below hold the detail.
 
 ## 5. Build → use → audit
 

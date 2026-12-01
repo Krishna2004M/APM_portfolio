@@ -23,9 +23,10 @@ export function SiteFooter() {
           · {profile.role} · {profile.location}
         </p>
         <div className="-mx-3 flex flex-wrap items-center">
-          <Link href="/work" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">Work</Link>
+          <Link href="/#work" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">Work</Link>
           <Link href="/case-study" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">Emoline</Link>
-          <Link href="/about" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">About</Link>
+          <Link href="/#experience" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">Experience</Link>
+          <Link href="/#skills" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">Skills</Link>
           <a href={`mailto:${profile.email}`} className="inline-flex min-h-11 items-center px-3 hover:text-foreground">Email</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">
             <LinkedinIcon className="size-4" />

@@ -392,11 +392,6 @@ export function Work() {
             Two products live, <span className="serif-em">two</span> designed end to end.
           </>
         }
-        aside={
-          <Link href="/work" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground">
-            All case studies <ArrowUpRight className="size-4" aria-hidden />
-          </Link>
-        }
       />
 
       <p className="mt-6 flex items-center gap-2 text-[13.5px] text-muted-foreground">

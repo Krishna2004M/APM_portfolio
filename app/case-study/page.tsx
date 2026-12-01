@@ -304,10 +304,10 @@ export default function CaseStudyPage() {
       <section className="border-t border-border">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-16 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="max-w-md text-2xl font-medium tracking-[-0.02em]">
-            More problems, decisions and outcomes in the <span className="serif-em">other case studies.</span>
+            Clearance, SuperKalam and TalentXO are on the <span className="serif-em">home page.</span>
           </p>
-          <Link href="/work" className="group inline-flex h-12 items-center gap-2 self-start rounded-full bg-ink px-6 text-[15px] font-medium text-ink-foreground sm:self-auto">
-            See all work <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          <Link href="/#work" className="group inline-flex h-12 items-center gap-2 self-start rounded-full bg-ink px-6 text-[15px] font-medium text-ink-foreground sm:self-auto">
+            Back to all work <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>
       </section>

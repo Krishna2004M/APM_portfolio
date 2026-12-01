@@ -63,8 +63,6 @@ const status = [
   { mark: "A", title: "Airlearn · Unacademy Group", sub: "Product Operations Intern", tag: "In role", live: true, href: "/#experience" },
   { mark: "E", title: "Emoline", sub: "Consumer journaling app", tag: "Live on Play", live: true, href: playStoreUrl },
   { mark: "C", title: "Clearance", sub: "OAuth guides for AI agents", tag: "Live", live: true, href: "https://clearance-sigma-nine.vercel.app/" },
-  { mark: "N", title: "Google Adversarial Nibbler", sub: "~150 selected of 7,000+", tag: "Selected", href: "/work#research" },
-  { mark: "P", title: "Brain tumour detection", sub: "AI medical imaging", tag: "Patent filed", href: "/work#research" },
 ]
 
 function StatusPanel() {
@@ -149,9 +147,8 @@ function StatusPanel() {
 
 const doing = ["write the PRD", "run UAT and sign-off", "own the go/no-go call", "evaluate AI output", "ship to Google Play"]
 const places = [
-  { mark: "A", name: "Airlearn · Unacademy Group", note: "Product Ops" },
-  { mark: "I", name: "Infosys", note: "AI intern" },
-  { mark: "G", name: "Google Adversarial Nibbler", note: "Red-teamer" },
+  { mark: "I", name: "Infosys", note: "AI intern, 2024" },
+  { mark: "L", name: "Lovely Professional University", note: "B.Tech CSE, 2026" },
 ]
 
 /** Fills the space under the hero buttons: a rotating "what I do" line and where I've worked. */
@@ -188,7 +185,16 @@ function HeroExtras() {
           </AnimatePresence>
         </span>
       </p>
-      <p className="eyebrow mt-7">Where I&apos;ve done it</p>
+    </motion.div>
+  )
+}
+
+/** Earlier experience, shown under the status panel so it doesn't repeat it. */
+function BeforeThis() {
+  const reduce = useReducedMotion()
+  return (
+    <div className="mt-6 px-1">
+      <p className="eyebrow">Before this</p>
       <motion.ul
         className="mt-3 flex flex-wrap gap-2"
         initial="hidden"
@@ -213,7 +219,7 @@ function HeroExtras() {
           </motion.li>
         ))}
       </motion.ul>
-    </motion.div>
+    </div>
   )
 }
 
@@ -322,6 +328,7 @@ export function Hero() {
 
           <div className="lg:col-span-6 xl:col-span-5 xl:col-start-8">
             <StatusPanel />
+            <BeforeThis />
           </div>
         </div>
       </div>
