@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { LinkedinIcon, GithubIcon } from "@/components/brand-icons"
 import { profile } from "@/lib/content"
@@ -7,7 +9,18 @@ export function SiteFooter() {
     <footer className="border-t border-border">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-10 text-sm text-muted-foreground sm:px-8 md:flex-row md:items-center md:justify-between">
         <p>
-          <span className="font-medium text-foreground">{profile.name}</span> · {profile.role} · {profile.location}
+          <Link
+            href="/"
+            aria-label="M Krishna, back to the home page"
+            className="group/home inline-flex min-h-11 items-center gap-2 font-medium text-foreground"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            <span className="grid size-6 place-items-center rounded-lg bg-ink font-mono text-[10px] text-ink-foreground transition-transform duration-300 group-hover/home:-rotate-6 group-hover/home:scale-110">
+              MK
+            </span>
+            <span className="underline-offset-4 group-hover/home:underline">{profile.name}</span>
+          </Link>{" "}
+          · {profile.role} · {profile.location}
         </p>
         <div className="-mx-3 flex flex-wrap items-center">
           <Link href="/work" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">Work</Link>

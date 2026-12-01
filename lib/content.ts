@@ -149,6 +149,7 @@ export type Role = {
   current?: boolean
   points: string[]
   tags: string[]
+  links?: { label: string; href: string }[]
 }
 
 export const experience: Role[] = [
@@ -177,6 +178,10 @@ export const experience: Role[] = [
       "Instrumented activation and D1/D7/D30 retention in PostHog and shipped a post-launch update.",
     ],
     tags: ["PRD", "React Native · Expo · Supabase", "PostHog", "Closed testing"],
+    links: [
+      { label: "Read the case study", href: "/case-study" },
+      { label: "Google Play", href: playStoreUrl },
+    ],
   },
   {
     org: "Clearance",
@@ -188,6 +193,10 @@ export const experience: Role[] = [
       "Designed a cite-every-fact agent pipeline with tested / sourced / inferred labels on each claim.",
     ],
     tags: ["Agent pipeline", "Evidence labels", "OAuth"],
+    links: [
+      { label: "Open the product", href: "https://clearance-sigma-nine.vercel.app/" },
+      { label: "Source", href: "https://github.com/krishna2004-coder/clearance" },
+    ],
   },
   {
     org: "Infosys",
@@ -199,11 +208,22 @@ export const experience: Role[] = [
   },
   {
     org: "Lovely Professional University",
-    role: "B.Tech, Computer Science",
+    role: "B.Tech, Computer Science & Engineering",
     period: "Graduated Jul 2026",
     place: "India",
-    points: ["Diploma in Computer Science from Tamil Nadu Govt. Polytechnic College (88.7%) before the B.Tech."],
-    tags: ["Computer Science"],
+    points: [
+      "Bachelor of Technology in Computer Science & Engineering, completed July 2026.",
+      "Alongside the degree: published NLP research, a provisional patent and the Google Adversarial Nibbler selection.",
+    ],
+    tags: ["Computer Science & Engineering", "B.Tech"],
+  },
+  {
+    org: "Tamil Nadu Govt. Polytechnic College",
+    role: "Diploma, Computer Science & Engineering",
+    period: "May 2023",
+    place: "Tamil Nadu, India",
+    points: ["Diploma in Computer Science & Engineering, completed May 2023 with 88.7%."],
+    tags: ["Computer Science & Engineering", "88.7%"],
   },
 ]
 

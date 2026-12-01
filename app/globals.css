@@ -280,3 +280,21 @@ html.lenis body {
     animation: none !important;
   }
 }
+
+/* ---------- Receipt ---------- */
+
+.receipt-paper {
+  --paper: #fbf9f3;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.012) 0 1px, transparent 1px 3px),
+    var(--paper);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 30px 50px -30px rgba(0, 0, 0, 0.45);
+}
+.receipt-edge {
+  background:
+    linear-gradient(-45deg, transparent 6px, #fbf9f3 6px) 0 0 / 12px 12px repeat-x,
+    linear-gradient(45deg, transparent 6px, #fbf9f3 6px) 0 0 / 12px 12px repeat-x;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.12));
+}

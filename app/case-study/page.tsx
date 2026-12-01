@@ -56,13 +56,14 @@ const next = [
 function Block({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-28 border-t border-border py-14 first:border-t-0 first:pt-0" aria-labelledby={`${id}-h`}>
-      <Reveal>
+      <Reveal y={10}>
         <p className="font-mono text-[12px] text-accent">{String(n).padStart(2, "0")}</p>
         <h2 id={`${id}-h`} className="mt-3 text-[clamp(26px,3vw,36px)] font-medium tracking-[-0.03em]">
           {title}
         </h2>
-        <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-foreground/85">{children}</div>
       </Reveal>
+      {/* Body is always visible so a long section never looks empty while it waits to animate. */}
+      <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-foreground/85">{children}</div>
     </section>
   )
 }

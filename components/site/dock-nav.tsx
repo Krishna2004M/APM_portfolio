@@ -40,16 +40,45 @@ function useProximity(mx: MotionValue<number>, ref: React.RefObject<HTMLElement 
 
 const MotionLink = motion.create(Link)
 
+type Bubble = { id: number; x: number; size: number; drift: number; delay: number }
+
+/** Small bubbles that float up out of a nav item and pop. */
+function Bubbles({ items }: { items: Bubble[] }) {
+  return (
+    <span className="pointer-events-none absolute inset-x-0 top-0 h-0" aria-hidden>
+      <AnimatePresence>
+        {items.map((b) => (
+          <motion.span
+            key={b.id}
+            className="absolute rounded-full border border-accent/60 bg-accent/15"
+            style={{ left: `${b.x}%`, width: b.size, height: b.size, marginLeft: -b.size / 2 }}
+            initial={{ y: 4, opacity: 0, scale: 0.3 }}
+            animate={{ y: -26 - b.size * 1.4, x: b.drift, opacity: [0, 1, 1, 0], scale: [0.3, 1, 1, 1.5] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.9, delay: b.delay, ease: [0.2, 0.7, 0.3, 1] }}
+          />
+        ))}
+      </AnimatePresence>
+    </span>
+  )
+}
+
+let bubbleId = 0
+
 function DockLink({
   href,
   label,
   active,
+  hovered,
+  onHover,
   mx,
   enabled,
 }: {
   href: string
   label: string
   active: boolean
+  hovered: boolean
+  onHover: () => void
   mx: MotionValue<number>
   enabled: boolean
 }) {
@@ -58,6 +87,20 @@ function DockLink({
   const pad = useTransform(k, [0, 1], [14, 21])
   const y = useTransform(k, [0, 1], [0, 2])
   const paddingInline = useMotionTemplate`${pad}px`
+  const [bubbles, setBubbles] = useState<Bubble[]>([])
+
+  const blow = (count: number) => {
+    if (!enabled) return
+    const fresh = Array.from({ length: count }, (_, i) => ({
+      id: ++bubbleId,
+      x: 20 + Math.random() * 60,
+      size: 4 + Math.random() * 6,
+      drift: (Math.random() - 0.5) * 18,
+      delay: i * 0.06,
+    }))
+    setBubbles((b) => [...b, ...fresh])
+    window.setTimeout(() => setBubbles((b) => b.filter((x) => !fresh.includes(x))), 1300)
+  }
 
   return (
     <MotionLink
@@ -65,19 +108,43 @@ function DockLink({
       href={href}
       aria-current={active ? "page" : undefined}
       style={enabled ? { paddingInline, y } : { paddingInline: 14 }}
+      onPointerEnter={() => {
+        onHover()
+        blow(3)
+      }}
+      onFocus={onHover}
+      onClick={() => blow(7)}
+      whileTap={enabled ? { scale: 0.92 } : undefined}
       className={cn(
-        "relative isolate flex h-9 items-center rounded-full text-[13.5px] font-medium transition-colors",
-        active ? "text-ink-foreground" : "text-foreground/70 hover:text-foreground",
+        "relative isolate flex h-9 items-center rounded-[12px] text-[13.5px] font-medium transition-colors duration-200",
+        active ? "text-ink-foreground" : hovered ? "text-foreground" : "text-foreground/70",
       )}
     >
+      {hovered && !active && (
+        <motion.span
+          layoutId="dock-hover"
+          className="absolute inset-0 -z-20 rounded-[12px] border border-accent/35 bg-accent/[0.13] shadow-[0_6px_16px_-8px_rgba(11,92,173,0.55)]"
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{ type: "spring", stiffness: 520, damping: 22, mass: 0.6 }}
+        />
+      )}
       {active && (
         <motion.span
           layoutId="dock-active"
-          className="absolute inset-0 -z-10 rounded-full bg-ink"
-          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+          className="absolute inset-0 -z-10 rounded-[12px] bg-ink shadow-[0_8px_20px_-8px_rgba(30,64,175,0.8)]"
+          transition={{ type: "spring", stiffness: 420, damping: 30 }}
         />
       )}
-      <span className="relative">{label}</span>
+      <motion.span
+        className="relative inline-block"
+        animate={enabled && hovered ? { y: -1.5, scale: 1.06 } : { y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 500, damping: 20 }}
+      >
+        {label}
+      </motion.span>
+      <Bubbles items={bubbles} />
     </MotionLink>
   )
 }
@@ -89,6 +156,7 @@ export function DockNav() {
   const [fine, setFine] = useState(false)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hover, setHover] = useState<string | null>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
@@ -130,7 +198,7 @@ export function DockNav() {
         onPointerMove={(e) => enabled && mx.set(e.clientX)}
         onPointerLeave={() => mx.set(Number.POSITIVE_INFINITY)}
         className={cn(
-          "pointer-events-auto flex w-full max-w-[1200px] items-center justify-between gap-2 rounded-full border p-1.5 transition-[background-color,border-color,box-shadow] duration-300 md:w-auto",
+          "pointer-events-auto flex w-full max-w-[1200px] items-center justify-between gap-2 rounded-[20px] border p-1.5 transition-[background-color,border-color,box-shadow] duration-300 md:w-auto",
           scrolled || open
             ? "border-border bg-background/75 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl"
             : "border-transparent bg-background/40 backdrop-blur-md",
@@ -141,15 +209,15 @@ export function DockNav() {
           className="flex h-9 items-center gap-2.5 rounded-full pl-2.5 pr-3 text-[14px] font-semibold tracking-[-0.02em]"
           aria-label="M Krishna, home"
         >
-          <span className="grid size-6 place-items-center rounded-full bg-ink font-mono text-[10px] font-medium text-ink-foreground">
+          <span className="grid size-6 place-items-center rounded-[8px] bg-ink font-mono text-[10px] font-medium text-ink-foreground">
             MK
           </span>
           <span className="md:hidden lg:inline">M Krishna</span>
         </Link>
 
-        <div className="isolate hidden items-center md:flex">
+        <div className="isolate hidden items-center gap-0.5 md:flex" onPointerLeave={() => setHover(null)} onBlur={() => setHover(null)}>
           {links.map((l) => (
-            <DockLink key={l.href} {...l} active={isActive(l.match)} mx={mx} enabled={enabled} />
+            <DockLink key={l.href} {...l} active={isActive(l.match)} hovered={hover === l.href} onHover={() => setHover(l.href)} mx={mx} enabled={enabled} />
           ))}
         </div>
 
@@ -157,7 +225,7 @@ export function DockNav() {
           <a
             href={profile.cv}
             download={profile.cvFile}
-            className="hidden h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[13.5px] font-medium text-ink-foreground transition-transform duration-200 hover:-translate-y-px active:translate-y-0 sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-[12px] bg-ink px-4 text-[13.5px] font-medium text-ink-foreground transition-transform duration-200 hover:-translate-y-px active:translate-y-0 sm:inline-flex"
           >
             <ArrowDownToLine className="size-3.5" aria-hidden />
             CV

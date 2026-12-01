@@ -156,7 +156,8 @@ function ProjectCard({
   return (
     <Reveal as="article" className={cn("h-full min-w-0", className)} aria-labelledby={`p-${p.slug}`}>
       <motion.div
-        className="group/card h-full cursor-pointer"
+        className="cursor-target group/card h-full cursor-pointer rounded-[22px]"
+        data-cursor-label="Quick look"
         whileHover={reduce ? undefined : { y: -6 }}
         transition={{ type: "spring", stiffness: 320, damping: 24 }}
         onClick={openFromCard}

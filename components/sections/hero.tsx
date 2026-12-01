@@ -147,6 +147,76 @@ function StatusPanel() {
   )
 }
 
+const doing = ["write the PRD", "run UAT and sign-off", "own the go/no-go call", "evaluate AI output", "ship to Google Play"]
+const places = [
+  { mark: "A", name: "Airlearn · Unacademy Group", note: "Product Ops" },
+  { mark: "I", name: "Infosys", note: "AI intern" },
+  { mark: "G", name: "Google Adversarial Nibbler", note: "Red-teamer" },
+]
+
+/** Fills the space under the hero buttons: a rotating "what I do" line and where I've worked. */
+function HeroExtras() {
+  const reduce = useReducedMotion()
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (reduce) return
+    const id = window.setInterval(() => setI((n) => (n + 1) % doing.length), 2200)
+    return () => window.clearInterval(id)
+  }, [reduce])
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.6, ease: EASE_OUT }}
+      className="mt-10 border-t border-border pt-7"
+    >
+      <p className="flex flex-wrap items-baseline gap-x-2 text-[clamp(20px,2vw,24px)] font-medium tracking-[-0.02em]">
+        <span className="text-muted-foreground">On a typical week I</span>
+        <span className="relative inline-flex h-[1.3em] min-w-[12ch] overflow-hidden align-bottom">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={doing[i]}
+              className="serif-em whitespace-nowrap text-accent"
+              initial={reduce ? { opacity: 0 } : { y: "100%", opacity: 0, filter: "blur(4px)" }}
+              animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+              exit={reduce ? { opacity: 0 } : { y: "-100%", opacity: 0, filter: "blur(4px)" }}
+              transition={{ type: "spring", stiffness: 300, damping: 28 }}
+            >
+              {doing[i]}.
+            </motion.span>
+          </AnimatePresence>
+        </span>
+      </p>
+      <p className="eyebrow mt-7">Where I&apos;ve done it</p>
+      <motion.ul
+        className="mt-3 flex flex-wrap gap-2"
+        initial="hidden"
+        animate="show"
+        variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.8 } } }}
+      >
+        {places.map((p) => (
+          <motion.li
+            key={p.name}
+            variants={{
+              hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.85 },
+              show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 420, damping: 22 } },
+            }}
+            whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
+            className="cursor-target flex items-center gap-2.5 rounded-[14px] border border-border bg-surface py-1.5 pl-1.5 pr-3.5"
+          >
+            <span className="grid size-8 place-items-center rounded-[10px] bg-ink font-mono text-[11px] text-ink-foreground">{p.mark}</span>
+            <span className="leading-tight">
+              <span className="block text-[13.5px] font-medium">{p.name}</span>
+              <span className="block text-[11.5px] text-muted-foreground">{p.note}</span>
+            </span>
+          </motion.li>
+        ))}
+      </motion.ul>
+    </motion.div>
+  )
+}
+
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden pt-28 sm:pt-32 md:pt-40" aria-labelledby="hero-heading">
@@ -247,6 +317,7 @@ export function Hero() {
                 </a>
               </Magnet>
             </motion.div>
+            <HeroExtras />
           </div>
 
           <div className="lg:col-span-6 xl:col-span-5 xl:col-start-8">

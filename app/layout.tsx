@@ -5,6 +5,7 @@ import { Geist, Geist_Mono, Newsreader } from 'next/font/google'
 import './globals.css'
 import { DockNav } from '@/components/site/dock-nav'
 import { SiteSparks } from '@/components/site/site-sparks'
+import { SiteCursor } from '@/components/site/site-cursor'
 import { SiteFooter } from '@/components/site/site-footer'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SmoothScroll } from '@/components/smooth-scroll'
@@ -105,6 +106,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <SmoothScroll />
+          <SiteCursor />
           <DockNav />
           <div id="main-content" tabIndex={-1} className="outline-none">
             <SiteSparks>{children}</SiteSparks>

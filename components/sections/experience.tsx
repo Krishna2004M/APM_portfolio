@@ -2,13 +2,15 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useRef, useState, type KeyboardEvent } from "react"
-import { Briefcase, GraduationCap, Rocket, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react"
+import Link from "next/link"
+import { ArrowUpRight, BookOpen, Briefcase, GraduationCap, Maximize2, Rocket, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react"
+import { PopDialog, PopItem, useLastDefined } from "@/components/site/pop-dialog"
 import { experience, type Role } from "@/lib/content"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { Reveal } from "@/components/site/motion-primitives"
 import { cn } from "@/lib/utils"
 
-const roleIcons: LucideIcon[] = [Briefcase, Rocket, ShieldCheck, Sparkles, GraduationCap]
+const roleIcons: LucideIcon[] = [Briefcase, Rocket, ShieldCheck, Sparkles, GraduationCap, BookOpen]
 
 const list = {
   show: { transition: { staggerChildren: 0.07, delayChildren: 0.12 } },
@@ -50,7 +52,7 @@ function Tags({ tags }: { tags: string[] }) {
   )
 }
 
-function RolePanel({ role, index }: { role: Role; index: number }) {
+function RolePanel({ role, index, onOpen }: { role: Role; index: number; onOpen: () => void }) {
   const Icon = roleIcons[index] ?? Briefcase
   return (
     <>
@@ -93,8 +95,21 @@ function RolePanel({ role, index }: { role: Role; index: number }) {
       <div className="mt-7">
         <Points points={role.points} />
       </div>
-      <div className="mt-7 border-t border-border pt-6">
+      <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-6">
         <Tags tags={role.tags} />
+        <motion.button
+          type="button"
+          onClick={onOpen}
+          data-cursor-label="Open"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 420, damping: 22, delay: 0.25 }}
+          className="inline-flex h-11 items-center gap-2 rounded-[12px] bg-ink px-4 text-sm font-medium text-ink-foreground shadow-[0_10px_24px_-12px_rgba(30,64,175,0.8)]"
+        >
+          <Maximize2 className="size-3.5" aria-hidden /> Open details
+        </motion.button>
       </div>
     </>
   )
@@ -105,6 +120,7 @@ export function Experience() {
   const reduce = useReducedMotion()
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
   const role = experience[active]
+  const [openRole, setOpenRole] = useState<number | null>(null)
 
   const onKey = (e: KeyboardEvent) => {
     const map: Record<string, number> = {
@@ -165,6 +181,13 @@ export function Experience() {
                   </li>
                 ))}
               </ul>
+              <button
+                type="button"
+                onClick={() => setOpenRole(i)}
+                className="mt-4 inline-flex h-11 items-center gap-2 rounded-[12px] border border-border px-4 text-sm font-medium"
+              >
+                <Maximize2 className="size-3.5" aria-hidden /> Open details
+              </button>
               <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Skills used">
                 {r.tags.map((t) => (
                   <li key={t} className="rounded-full bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
@@ -200,7 +223,7 @@ export function Experience() {
                 aria-controls="role-panel"
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => setActive(i)}
-                className="group/t relative flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left"
+                className="group/t relative flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left transition-transform duration-200 hover:scale-[1.015] active:scale-[0.99]"
               >
                 {i === active && (
                   <motion.span
@@ -240,11 +263,72 @@ export function Experience() {
               exit={{ opacity: 0, y: reduce ? 0 : -8, transition: { duration: 0.14 } }}
               transition={{ duration: 0.25 }}
             >
-              <RolePanel role={role} index={active} />
+              <RolePanel role={role} index={active} onOpen={() => setOpenRole(active)} />
             </motion.div>
           </AnimatePresence>
         </div>
       </Reveal>
+      <RoleDialog index={openRole} onClose={() => setOpenRole(null)} />
     </section>
+  )
+}
+
+function RoleDialog({ index, onClose }: { index: number | null; onClose: () => void }) {
+  const i = useLastDefined(index)
+  const role = i === null ? null : experience[i]
+  const Icon = i === null ? Briefcase : roleIcons[i] ?? Briefcase
+  return (
+    <PopDialog open={index !== null} onClose={onClose} eyebrow={role && `${role.place} · ${role.period}`} title={role?.role}>
+      {role && (
+        <>
+          <PopItem className="flex items-center gap-4">
+            <span className="relative grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent">
+              <Icon className="size-6" aria-hidden />
+              {role.current && <span className="live-dot absolute -right-1 -top-1 ring-4 ring-surface" aria-hidden />}
+            </span>
+            <div>
+              <p className="text-lg font-medium tracking-[-0.02em]">{role.org}</p>
+              {role.current && <p className="font-mono text-[12px] text-live">Current role</p>}
+            </div>
+          </PopItem>
+          <PopItem className="mt-7">
+            <ul className="space-y-3">
+              {role.points.map((pt) => (
+                <li key={pt} className="flex gap-3 text-[16px] leading-relaxed">
+                  <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </PopItem>
+          <PopItem className="mt-7 flex flex-wrap gap-2">
+            {role.tags.map((t) => (
+              <span key={t} className="rounded-full bg-surface-2 px-3 py-1.5 font-mono text-[11.5px] text-muted-foreground">
+                {t}
+              </span>
+            ))}
+          </PopItem>
+          {role.links && (
+            <PopItem className="mt-7 flex flex-wrap gap-2">
+              {role.links.map((l, n) => {
+                const cls =
+                  n === 0
+                    ? "inline-flex h-11 items-center gap-1.5 rounded-[12px] bg-ink px-4 text-sm font-medium text-ink-foreground"
+                    : "inline-flex h-11 items-center gap-1.5 rounded-[12px] border border-border px-4 text-sm font-medium"
+                return l.href.startsWith("http") ? (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={cls}>
+                    {l.label} <ArrowUpRight className="size-3.5" aria-hidden />
+                  </a>
+                ) : (
+                  <Link key={l.href} href={l.href} className={cls} onClick={onClose}>
+                    {l.label} <ArrowUpRight className="size-3.5" aria-hidden />
+                  </Link>
+                )
+              })}
+            </PopItem>
+          )}
+        </>
+      )}
+    </PopDialog>
   )
 }
