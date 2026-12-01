@@ -12,7 +12,7 @@ export function SiteCursor() {
   const dark = resolvedTheme === "dark"
   return (
     <TargetCursor
-      targetSelector="a, button, [role='button'], [role='tab'], label, .cursor-target"
+      targetSelector="a, button, [role='button'], [role='tab'], label, .cursor-target, .case-body > p, .case-body > ol > li, .case-body .card li, .case-body .callout, .case-body figure"
       cursorColor={dark ? "#8fc0ff" : "#ffffff"}
       cursorColorOnTarget={dark ? "#e9efff" : undefined}
       blendMode={dark ? "normal" : "difference"}

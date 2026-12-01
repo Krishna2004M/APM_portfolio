@@ -6,6 +6,9 @@ import { playStoreUrl } from "@/lib/content"
 import { Reveal } from "@/components/site/motion-primitives"
 import { ReadingProgress } from "@/components/site/reading-progress"
 import { SectionRail } from "@/components/site/section-rail"
+import { FlowSteps } from "@/components/case-study/flow-steps"
+import { LaunchTimeline } from "@/components/case-study/launch-timeline"
+import { MetricTree } from "@/components/case-study/metric-tree"
 
 export const metadata = {
   title: "Emoline case study",
@@ -37,15 +40,6 @@ const screenshots = [
   { src: "/emoline/emoline-06-insights.png", title: "Insights", note: "Mood rhythm for reflection, deliberately not diagnosis." },
 ]
 
-const flow = ["Open Emoline", "Sign in", "Choose today's mood", "Write one memory", "Save the day", "Revisit calendar or insights"]
-
-const metrics = [
-  { k: "Activation", v: "First memory completion", d: "The clearest sign a new user reached the first value moment." },
-  { k: "Engagement", v: "Weekly active memory creators", d: "More useful than installs: value exists only when people record their days." },
-  { k: "Retention", v: "D1, D7 and D30 return", d: "Shows whether the light loop becomes a repeated habit." },
-  { k: "History value", v: "Calendar and memory revisits", d: "Whether accumulated memories become valuable after the first entry." },
-]
-
 const next = [
   "Test a light evening reminder and measure whether it improves return without feeling noisy.",
   "Add a consistency indicator only if it increases meaningful entries, not just screen visits.",
@@ -63,14 +57,14 @@ function Block({ id, n, title, children }: { id: string; n: number; title: strin
         </h2>
       </Reveal>
       {/* Body is always visible so a long section never looks empty while it waits to animate. */}
-      <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-foreground/85">{children}</div>
+      <div className="case-body mt-6 space-y-5 text-[17px] leading-relaxed text-foreground/85">{children}</div>
     </section>
   )
 }
 
 function Callout({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-accent/25 bg-accent-soft/60 p-5">
+    <div className="callout rounded-2xl border border-accent/25 bg-accent-soft/60 p-5">
       <p className="eyebrow !text-accent">{label}</p>
       <p className="mt-2 text-foreground">{children}</p>
     </div>
@@ -181,20 +175,13 @@ export default function CaseStudyPage() {
 
           <Block id="experience" n={4} title="Product experience">
             <p>Emoline starts with a choice instead of a blank page: choose a mood, capture one memory, save, revisit later.</p>
-            <ol className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
-              {flow.map((s, i) => (
-                <li key={s} className="bg-surface p-4">
-                  <p className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</p>
-                  <p className="mt-4 text-[14px] font-medium leading-snug">{s}</p>
-                </li>
-              ))}
-            </ol>
+            <FlowSteps />
           </Block>
 
           <Block id="screens" n={5} title="Screens">
             <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
-              {screenshots.map((s) => (
-                <li key={s.src}>
+              {screenshots.map((s, i) => (
+                <Reveal as="li" key={s.src} delay={(i % 3) * 0.08} y={28}>
                   <figure>
                     <div className="overflow-hidden rounded-[22px] border-[5px] border-[#0b0f1a] bg-[#0b0f1a]">
                       <Image src={s.src} alt={`Emoline ${s.title} screen`} width={644} height={1402} className="h-auto w-full rounded-[17px]" sizes="(min-width: 1024px) 260px, 45vw" />
@@ -204,7 +191,7 @@ export default function CaseStudyPage() {
                       <p className="mt-1 text-[13.5px] leading-snug text-muted-foreground">{s.note}</p>
                     </figcaption>
                   </figure>
-                </li>
+                </Reveal>
               ))}
             </ul>
           </Block>
@@ -245,39 +232,12 @@ export default function CaseStudyPage() {
           </Block>
 
           <Block id="launch" n={7} title="Build, test, launch">
-            <ol className="relative space-y-6 border-l border-border pl-6">
-              {[
-                ["PRD", "Defined the problem, user need, scope and core requirements."],
-                ["Flow", "Mapped onboarding, daily entry, saved state, calendar, insights and settings."],
-                ["Build", "Chose React Native, Expo and Supabase, and directed the build to a live backend."],
-                ["Closed test", "Ran a 15-day Google Play closed test with 12 testers."],
-                ["Launch", "Released the first production version publicly on Google Play."],
-                ["Iterate", "Used PostHog signals and user feedback to ship a post-launch update."],
-              ].map(([k, v]) => (
-                <li key={k} className="relative">
-                  <span className="absolute -left-[29px] top-1.5 size-2.5 rounded-full border-2 border-background bg-accent" aria-hidden />
-                  <p className="font-medium">{k}</p>
-                  <p className="mt-1 text-[15.5px] text-muted-foreground">{v}</p>
-                </li>
-              ))}
-            </ol>
+            <LaunchTimeline />
           </Block>
 
           <Block id="metrics" n={8} title="Metrics I track">
             <p>After launch the question changes from “can I build this?” to “who returns, why, and what stops everyone else?”</p>
-            <div className="grid gap-4 md:grid-cols-2">
-              {metrics.map((m) => (
-                <div key={m.k} className="card p-5">
-                  <p className="eyebrow">{m.k}</p>
-                  <p className="mt-2 text-lg font-medium tracking-[-0.01em]">{m.v}</p>
-                  <p className="mt-1.5 text-[14.5px] text-muted-foreground">{m.d}</p>
-                </div>
-              ))}
-            </div>
-            <Callout label="North-star behaviour">
-              Users build a meaningful personal history by recording memories consistently. Repeated saved entries matter
-              more than downloads.
-            </Callout>
+            <MetricTree />
           </Block>
 
           <Block id="next" n={9} title="Next experiments">
