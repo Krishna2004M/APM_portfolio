@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "M Krishna — Associate Product Manager"
+export const alt = "M Krishna — Product portfolio"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -31,7 +31,7 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>
-          <span style={{ fontWeight: 600 }}>M Krishna — Associate Product Manager</span>
+          <span style={{ fontWeight: 600 }}>M Krishna</span>
           <span style={{ color: "#5d5c57" }}>Airlearn · Emoline · Clearance</span>
         </div>
       </div>

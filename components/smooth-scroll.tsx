@@ -15,6 +15,17 @@ export function setScrollLocked(locked: boolean) {
   document.documentElement.style.overflow = locked ? "hidden" : ""
 }
 
+/**
+ * Click handler for "M Krishna" links: from anywhere on the home page (any section, any #hash)
+ * glide back to the very top and drop the hash; from another page, let the link navigate home.
+ */
+export function goHome(e: { preventDefault: () => void }) {
+  if (window.location.pathname !== "/") return
+  e.preventDefault()
+  window.history.replaceState(null, "", "/")
+  smoothScrollTo(0)
+}
+
 /** Scroll to a y position (or element) using Lenis when it is running. */
 export function smoothScrollTo(target: number | HTMLElement | string, immediate = false) {
   if (lenisInstance) {

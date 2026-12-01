@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { LinkedinIcon, GithubIcon } from "@/components/brand-icons"
 import { profile } from "@/lib/content"
+import { goHome } from "@/components/smooth-scroll"
 
 export function SiteFooter() {
   return (
@@ -11,16 +12,16 @@ export function SiteFooter() {
         <p>
           <Link
             href="/"
-            aria-label="M Krishna, back to the home page"
+            aria-label="M Krishna, back to the top of the home page"
             className="group/home inline-flex min-h-11 items-center gap-2 font-medium text-foreground"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={goHome}
           >
             <span className="grid size-6 place-items-center rounded-lg bg-ink font-mono text-[10px] text-ink-foreground transition-transform duration-300 group-hover/home:-rotate-6 group-hover/home:scale-110">
               MK
             </span>
             <span className="underline-offset-4 group-hover/home:underline">{profile.name}</span>
           </Link>{" "}
-          · {profile.role} · {profile.location}
+          · {profile.location}
         </p>
         <div className="-mx-3 flex flex-wrap items-center">
           <Link href="/#work" className="inline-flex min-h-11 items-center px-3 hover:text-foreground">Work</Link>

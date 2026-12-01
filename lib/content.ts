@@ -2,7 +2,6 @@
 
 export const profile = {
   name: "M Krishna",
-  role: "Associate Product Manager",
   location: "Bangalore, India",
   timezone: "Asia/Kolkata",
   email: "krishbabu2004@gmail.com",

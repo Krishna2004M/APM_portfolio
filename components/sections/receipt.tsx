@@ -114,7 +114,7 @@ export function Receipt() {
                   M KRISHNA
                 </motion.p>
                 <motion.p variants={line} className="text-center text-[11px] uppercase tracking-[0.1em] text-[#555]">
-                  Associate Product Manager · Bangalore
+                  Product portfolio · Bangalore
                 </motion.p>
                 <motion.p variants={line} className="mt-3 flex justify-between text-[11px] text-[#555]">
                   <span>No. 2026-APM</span>
@@ -136,7 +136,7 @@ export function Receipt() {
                 <motion.div variants={line} className="my-3 border-t border-dashed border-[#999]" />
                 <motion.p variants={line} className="flex justify-between font-bold">
                   <span>TOTAL</span>
-                  <span>1 APM, ready to ship</span>
+                  <span>1 future APM, ready to ship</span>
                 </motion.p>
                 <motion.p variants={line} className="text-[11px] text-[#555]">
                   Open to APM, Product Analyst and AI PM roles

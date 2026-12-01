@@ -22,7 +22,7 @@ const newsreader = Newsreader({
 })
 
 const siteUrl = 'https://krishna-apm-portfolio-olive.vercel.app'
-const title = 'M Krishna — Associate Product Manager'
+const title = 'M Krishna — Product portfolio'
 const description =
   'Product portfolio of M Krishna: product operations at Airlearn (Unacademy Group), Emoline live on Google Play, Clearance for AI-agent builders, AI safety and research.'
 
@@ -90,7 +90,7 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: 'M Krishna',
-              jobTitle: 'Associate Product Manager',
+              jobTitle: 'Product Operations Intern',
               url: siteUrl,
               image: `${siteUrl}/opengraph-image`,
               email: 'mailto:krishbabu2004@gmail.com',

@@ -17,6 +17,7 @@ import { ArrowDownToLine, Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { profile } from "@/lib/content"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { goHome } from "@/components/smooth-scroll"
 
 const links = [
   { href: "/#work", label: "Work" },
@@ -206,8 +207,9 @@ export function DockNav() {
       >
         <Link
           href="/"
+          onClick={goHome}
           className="flex h-9 items-center gap-2.5 rounded-full pl-2.5 pr-3 text-[14px] font-semibold tracking-[-0.02em]"
-          aria-label="M Krishna, home"
+          aria-label="M Krishna, back to the top of the home page"
         >
           <span className="grid size-6 place-items-center rounded-[8px] bg-ink font-mono text-[10px] font-medium text-ink-foreground">
             MK
@@ -261,7 +263,10 @@ export function DockNav() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      if (l.href === "/") goHome(e)
+                      setOpen(false)
+                    }}
                     className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-medium tracking-[-0.02em] hover:bg-surface-2"
                     aria-current={isActive(l.match) ? "page" : undefined}
                   >

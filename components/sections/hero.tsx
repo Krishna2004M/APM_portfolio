@@ -245,7 +245,7 @@ export function Hero() {
 
         <div className="mt-10 lg:mt-14">
           <p className="text-[15px] font-medium text-muted-foreground">
-            {profile.name} — {profile.role}
+            {profile.name}
           </p>
           <h1 id="hero-heading" className="display mt-4 text-[clamp(42px,7.4vw,104px)]">
             <LineReveal
